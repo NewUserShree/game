@@ -1,0 +1,128 @@
+.gp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--gp-radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+.gp-btn:active {
+  transform: scale(0.97);
+}
+.gp-btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.gp-btn-md {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.gp-btn-lg {
+  padding: 13px 24px;
+  font-size: 16px;
+}
+.gp-btn-primary {
+  background: linear-gradient(135deg, var(--gp-primary), var(--gp-primary-dark));
+  color: #06210f;
+}
+.gp-btn-primary:hover {
+  box-shadow: 0 6px 18px rgba(34, 197, 94, 0.35);
+}
+.gp-btn-ghost {
+  background: transparent;
+  color: var(--gp-text);
+}
+.gp-btn-ghost:hover {
+  background: var(--gp-surface-alt);
+}
+.gp-btn-outline {
+  background: transparent;
+  border: 1px solid var(--gp-border);
+  color: var(--gp-text);
+}
+.gp-btn-danger {
+  background: var(--gp-danger);
+  color: white;
+}
+
+.gp-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--gp-radius-sm);
+  border: 1px solid var(--gp-border);
+  background: var(--gp-surface);
+  color: var(--gp-text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.gp-input:focus {
+  border-color: var(--gp-primary);
+}
+
+.gp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.gp-badge-live {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--gp-danger);
+}
+.gp-badge-upcoming {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--gp-accent);
+}
+.gp-badge-finished {
+  background: var(--gp-surface-alt);
+  color: var(--gp-text-muted);
+}
+
+.gp-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--gp-surface-alt);
+  border-radius: var(--gp-radius-sm);
+  width: fit-content;
+}
+.gp-tab {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--gp-text-muted);
+  border: none;
+  background: transparent;
+}
+.gp-tab.active {
+  background: var(--gp-surface);
+  color: var(--gp-text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.gp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 10vh;
+  z-index: 100;
+}
+.gp-modal {
+  width: min(560px, 92vw);
+  max-height: 76vh;
+  overflow-y: auto;
+}

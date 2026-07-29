@@ -1,0 +1,13 @@
+{
+  "nav": { "home": "Inicio", "leagues": "Ligas", "news": "Noticias", "admin": "Admin" },
+  "dashboard": {
+    "title": "Resultados de Fútbol en Vivo",
+    "subtitle": "Marcadores, estadísticas y clasificaciones en tiempo real.",
+    "searchPlaceholder": "Buscar equipo o liga…",
+    "empty": "No hay partidos para este filtro"
+  },
+  "footer": {
+    "tagline": "Cada partido, en vivo.",
+    "dataSource": "Datos vía samettopaloglu.com/futbol.php"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "nav": { "home": "Home", "leagues": "Leagues", "news": "News", "admin": "Admin" },
+  "dashboard": {
+    "title": "Live Football Scores",
+    "subtitle": "Real-time scores, stats and standings — all in one place.",
+    "searchPlaceholder": "Search team or league…",
+    "empty": "No matches for this filter"
+  },
+  "footer": {
+    "tagline": "Every match, live.",
+    "dataSource": "Data via samettopaloglu.com/futbol.php"
+  }
+}

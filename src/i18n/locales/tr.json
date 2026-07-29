@@ -1,0 +1,13 @@
+{
+  "nav": { "home": "Ana Sayfa", "leagues": "Ligler", "news": "Haberler", "admin": "Yönetim" },
+  "dashboard": {
+    "title": "Canlı Futbol Skorları",
+    "subtitle": "Gerçek zamanlı skorlar, istatistikler ve puan durumu.",
+    "searchPlaceholder": "Takım veya lig ara…",
+    "empty": "Bu filtre için maç yok"
+  },
+  "footer": {
+    "tagline": "Her maç, canlı.",
+    "dataSource": "Veri kaynağı: samettopaloglu.com/futbol.php"
+  }
+}

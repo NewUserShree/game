@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap');
+
+:root {
+  /* Brand */
+  --gp-primary: #22c55e;
+  --gp-primary-dark: #16a34a;
+  --gp-accent: #38bdf8;
+  --gp-danger: #ef4444;
+  --gp-warning: #f59e0b;
+
+  /* Light theme */
+  --gp-bg: #f4f6f8;
+  --gp-surface: #ffffff;
+  --gp-surface-alt: #eef1f5;
+  --gp-text: #101827;
+  --gp-text-muted: #5b6472;
+  --gp-border: rgba(16, 24, 39, 0.08);
+  --gp-glass-bg: rgba(255, 255, 255, 0.6);
+  --gp-glass-border: rgba(255, 255, 255, 0.4);
+  --gp-shadow: 0 8px 30px rgba(16, 24, 39, 0.08);
+
+  --gp-font-body: 'Manrope', system-ui, sans-serif;
+  --gp-font-display: 'Rajdhani', system-ui, sans-serif;
+
+  --gp-radius-sm: 8px;
+  --gp-radius-md: 14px;
+  --gp-radius-lg: 22px;
+}
+
+[data-theme='dark'] {
+  --gp-bg: #0b0f14;
+  --gp-surface: #131922;
+  --gp-surface-alt: #1a2230;
+  --gp-text: #eef2f7;
+  --gp-text-muted: #94a2b8;
+  --gp-border: rgba(255, 255, 255, 0.08);
+  --gp-glass-bg: rgba(19, 25, 34, 0.55);
+  --gp-glass-border: rgba(255, 255, 255, 0.08);
+  --gp-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--gp-font-body);
+  background:
+    radial-gradient(circle at 10% -10%, rgba(34, 197, 94, 0.12), transparent 40%),
+    radial-gradient(circle at 90% 0%, rgba(56, 189, 248, 0.1), transparent 45%),
+    var(--gp-bg);
+  color: var(--gp-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--gp-primary);
+  color: #06210f;
+}
+
+/* ---- Glassmorphism card --------------------------------------------- */
+.gp-glass {
+  background: var(--gp-glass-bg);
+  border: 1px solid var(--gp-glass-border);
+  border-radius: var(--gp-radius-lg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--gp-shadow);
+}
+
+.gp-surface {
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius-md);
+}
+
+/* ---- Layout helpers --------------------------------------------------- */
+.gp-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.gp-grid {
+  display: grid;
+  gap: 16px;
+}
+
+/* ---- Motion ------------------------------------------------------------ */
+@keyframes gp-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gp-animate-in {
+  animation: gp-fade-in-up 0.35s ease both;
+}
+
+@keyframes gp-pulse-live {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+  }
+}
+
+.gp-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gp-danger);
+  animation: gp-pulse-live 1.6s infinite;
+}
+
+@keyframes gp-shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.gp-skeleton {
+  border-radius: var(--gp-radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--gp-surface-alt) 25%,
+    var(--gp-border) 37%,
+    var(--gp-surface-alt) 63%
+  );
+  background-size: 800px 100%;
+  animation: gp-shimmer 1.4s linear infinite;
+}
+
+/* ---- Scrollbar (subtle, on-brand) -------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gp-border);
+  border-radius: 8px;
+}
+
+/* ---- Accessibility ------------------------------------------------------ */
+:focus-visible {
+  outline: 2px solid var(--gp-primary);
+  outline-offset: 2px;
+}
+
+.gp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
